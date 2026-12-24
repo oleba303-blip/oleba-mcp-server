@@ -34,6 +34,10 @@ Start the server connection, review its tools and try one of the prompts below. 
 
 Polish terms give the most direct match to the catalogue. For example, call `get_realizations` with `{"query":"antresola","limit":2}`. Use `get_realization` to explore a selected project and `get_renovation_calculator` to estimate specified work. Inspect `tools/list` for current input schemas.
 
+### Find a photo of a specific job
+
+Ask `ask_oleba` with `{"query":"Ile kosztuje montaż umywalki nablatowej bez szafki? Pokaż zdjęcia.","mode":"compact"}`. When a price includes a `photo_lookup` suggestion, call `get_realizations` with its arguments and any confirmed location. For example, use `{"photo_query":"montaż umywalki nablatowej","photo_exclude":"szafka","limit":3}`. Open `matched_image.gallery_url` for the selected photo. Matches use the public ALT text and caption. Missing metadata cannot establish whether a fixture is present or absent. Check `photo_search.status` before interpreting empty results.
+
 ## Interpreting results
 
 - Prices are indicative labour rates in PLN. Materials and additional costs are separate. A room's floor area can differ from the area to be tiled or painted.
@@ -52,6 +56,8 @@ Połącz asystenta obsługującego MCP z adresem `https://oleba.pl/mcp`. Wybierz
 | Pokaż przykłady zabudowy kominka. | `ask_oleba` |
 
 Stawki dotyczą robocizny i są podawane w złotych. Materiały i koszty dodatkowe należy policzyć osobno. Przy nieznanych wymiarach lub niepełnym zakresie prac poproś o listę informacji potrzebnych do wyceny. Ceny i przykłady realizacji mają charakter orientacyjny. Serwer odczytuje publiczne informacje, a wysłanie zapytania wymaga skorzystania z [kontaktu z firmą](https://oleba.pl/kontakt/).
+
+Wyszukaj zdjęcia według pracy, np. `montaż umywalki nablatowej`. Pole `matched_image.gallery_url` prowadzi do konkretnego zdjęcia. Jeżeli pytanie dotyczy prac „blisko mnie”, podaj miejscowość lub dzielnicę, bez adresu. W [cenniku](https://oleba.pl/cennik-uslug-remontowych-oleba/) możesz wybrać usługę i przejść do formularza wyceny. Samodzielnie sprawdzasz treść i decydujesz o wysyłce.
 
 ## Repository contents
 
