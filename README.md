@@ -2,7 +2,7 @@
 
 Check renovation labour rates, service coverage and completed projects in Warsaw, Piaseczno and nearby towns in Poland. This public, read-only MCP server is operated by [ABC Remonty Oleba](https://oleba.pl/). The company publishes the source material in Polish.
 
-[Instrukcja po polsku](#instrukcja-po-polsku) · [Price list](https://oleba.pl/cennik-uslug-remontowych-oleba/) · [Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/pl.oleba%2Fremonty/versions/latest)
+[ABC Remonty Oleba MCP on oleba.pl](https://oleba.pl/oleba-mcp/) · [Instrukcja po polsku](#instrukcja-po-polsku) · [Price list](https://oleba.pl/cennik-uslug-remontowych-oleba/) · [Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/pl.oleba%2Fremonty/versions/latest)
 
 ## Connect
 
@@ -34,6 +34,10 @@ Start the server connection, review its tools and try one of the prompts below. 
 
 Polish terms give the most direct match to the catalogue. For example, call `get_realizations` with `{"query":"antresola","limit":2}`. Use `get_realization` to explore a selected project and `get_renovation_calculator` to estimate specified work. Inspect `tools/list` for current input schemas.
 
+### Read all matching prices
+
+Call `get_prices` with `{"limit":20,"offset":0}`. While `has_more` is true, use the returned `next_offset` as `offset` and keep any query filter unchanged. Restart from zero if `source_revision` changes. `total` is the number of matching rows, not a quoted price.
+
 ### Find a photo of a specific job
 
 Ask `ask_oleba` with `{"query":"Ile kosztuje montaż umywalki nablatowej bez szafki? Pokaż zdjęcia.","mode":"compact"}`. When a price includes a `photo_lookup` suggestion, call `get_realizations` with its arguments and any confirmed location. For example, use `{"photo_query":"montaż umywalki nablatowej","photo_exclude":"szafka","limit":3}`. Open `matched_image.gallery_url` for the selected photo. Matches use the public ALT text and caption. Missing metadata cannot establish whether a fixture is present or absent. Check `photo_search.status` before interpreting empty results.
@@ -58,6 +62,8 @@ Połącz asystenta obsługującego MCP z adresem `https://oleba.pl/mcp`. Wybierz
 Stawki dotyczą robocizny i są podawane w złotych. Materiały i koszty dodatkowe należy policzyć osobno. Przy nieznanych wymiarach lub niepełnym zakresie prac poproś o listę informacji potrzebnych do wyceny. Ceny i przykłady realizacji mają charakter orientacyjny. Serwer odczytuje publiczne informacje, a wysłanie zapytania wymaga skorzystania z [kontaktu z firmą](https://oleba.pl/kontakt/).
 
 Wyszukaj zdjęcia według pracy, np. `montaż umywalki nablatowej`. Pole `matched_image.gallery_url` prowadzi do konkretnego zdjęcia. Jeżeli pytanie dotyczy prac „blisko mnie”, podaj miejscowość lub dzielnicę, bez adresu. W [cenniku](https://oleba.pl/cennik-uslug-remontowych-oleba/) możesz wybrać usługę i przejść do formularza wyceny. Samodzielnie sprawdzasz treść i decydujesz o wysyłce.
+
+W narzędziu `get_prices` zacznij od `{"limit":20,"offset":0}`. Jeśli `has_more` ma wartość `true`, podaj `next_offset` jako kolejny `offset` i zachowaj ten sam filtr. Po zmianie `source_revision` zacznij od początku. Pole `total` oznacza liczbę pasujących pozycji. Ceny robocizny dotyczą jednostek wskazanych w cenniku.
 
 ## Repository contents
 
