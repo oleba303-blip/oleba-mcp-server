@@ -44,7 +44,13 @@ Ask `ask_oleba` with `{"query":"Ile kosztuje montaż umywalki nablatowej bez sza
 
 ### Find work based on a supplied design
 
-In version 0.10.2, try `get_realizations` with `{"query":"projekt AI","mode":"compact"}` to see which customers used AI visualizations. Use `{"query":"projekt z ChatGPT","mode":"compact"}` for projects that explicitly mention ChatGPT. Check `match.feature_evidence` for the relevant passage. For questions about working with architects, use `ask_oleba` with `{"query":"Czy współpracujecie z architektami?"}`. The examples describe construction and finishing work. A visualization still needs to be checked against measurements and installation routes.
+Try `get_realizations` with `{"query":"projekt AI","mode":"compact"}` to see which customers used AI visualizations. Use `{"query":"projekt z ChatGPT","mode":"compact"}` for projects that explicitly mention ChatGPT. Check `match.feature_evidence` for the relevant passage. For questions about working with architects, use `ask_oleba` with `{"query":"Czy współpracujecie z architektami?"}`. The examples describe construction and finishing work. A visualization still needs to be checked against measurements and installation routes.
+
+### Match a room size and location
+
+With version 0.10.3, try `ask_oleba` with `{"query":"Remont łazienki 6 m² w Piasecznie. Ile kosztuje i jakie są realizacje?","mode":"compact"}`. Read `realizations.exact_count` before describing a project as a match. If it is zero, label alternatives using each project's location. The project list and comparison use the same location labels. Use `full` for additional quotes, tags and diagnostics.
+
+The service area can have published projects even when none match the requested size. If `service_area.published_realizations.items_omitted` is true, `sample_count` is zero because the bundle skips those examples. Call `check_service_area` with `{"service":"remont_lazienki","location":"Piaseczno","realization_limit":3}` to request examples without the size filter.
 
 ## Interpreting results
 
@@ -70,6 +76,10 @@ Wyszukaj zdjęcia według pracy, np. `montaż umywalki nablatowej`. Pole `matche
 W narzędziu `get_prices` zacznij od `{"limit":20,"offset":0}`. Jeśli `has_more` ma wartość `true`, podaj `next_offset` jako kolejny `offset` i zachowaj ten sam filtr. Po zmianie `source_revision` zacznij od początku. Pole `total` oznacza liczbę pasujących pozycji. Ceny robocizny dotyczą jednostek wskazanych w cenniku.
 
 Od wersji 0.10.2 możesz zapytać o remont według projektu klienta. Zapytaj `ask_oleba` „Czy współpracujecie z architektami?” lub wywołaj `get_realizations` z parametrami `{"query":"projekt AI","mode":"compact"}`. Przykłady obejmują [łazienkę w Piasecznie](https://oleba.pl/remont-lazienki-kompleksowa-przebudowa-w-piasecznie/) i [montaż fototapety w sypialni](https://oleba.pl/tapetowanie-warszawa-piaseczno/). Pole `match.feature_evidence` zawiera cytat z opisu pracy. Do sprawdzenia możliwości wykonania potrzebne są również wymiary pomieszczenia i informacje o instalacjach.
+
+### Jak sprawdzić metraż i miejscowość w wersji 0.10.3
+
+Zapytaj `ask_oleba` „Ile kosztuje remont łazienki 6 m² w Piasecznie i jakie są realizacje?”. Liczba realizacji spełniających wszystkie warunki jest w polu `realizations.exact_count`. Gdy wynosi zero, wymień miejscowości podane przy przykładach z okolicy. Na liście i w porównaniu obowiązują te same oznaczenia. Tryb `compact` skraca odpowiedź, a `full` zawiera dodatkowe cytaty i szczegóły dopasowania.
 
 ## Repository contents
 
