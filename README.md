@@ -42,6 +42,10 @@ Call `get_prices` with `{"limit":20,"offset":0}`. While `has_more` is true, use 
 
 Ask `ask_oleba` with `{"query":"Ile kosztuje montaż umywalki nablatowej bez szafki? Pokaż zdjęcia.","mode":"compact"}`. When a price includes a `photo_lookup` suggestion, call `get_realizations` with its arguments and any confirmed location. For example, use `{"photo_query":"montaż umywalki nablatowej","photo_exclude":"szafka","limit":3}`. Open `matched_image.gallery_url` for the selected photo. Matches use the public ALT text and caption. Missing metadata cannot establish whether a fixture is present or absent. Check `photo_search.status` before interpreting empty results.
 
+### Find work based on a supplied design
+
+In version 0.10.2, try `get_realizations` with `{"query":"projekt AI","mode":"compact"}` to see which customers used AI visualizations. Use `{"query":"projekt z ChatGPT","mode":"compact"}` for projects that explicitly mention ChatGPT. Check `match.feature_evidence` for the relevant passage. For questions about working with architects, use `ask_oleba` with `{"query":"Czy współpracujecie z architektami?"}`. The examples describe construction and finishing work. A visualization still needs to be checked against measurements and installation routes.
+
 ## Interpreting results
 
 - Prices are indicative labour rates in PLN. Materials and additional costs are separate. A room's floor area can differ from the area to be tiled or painted.
@@ -64,6 +68,8 @@ Stawki dotyczą robocizny i są podawane w złotych. Materiały i koszty dodatko
 Wyszukaj zdjęcia według pracy, np. `montaż umywalki nablatowej`. Pole `matched_image.gallery_url` prowadzi do konkretnego zdjęcia. Jeżeli pytanie dotyczy prac „blisko mnie”, podaj miejscowość lub dzielnicę, bez adresu. W [cenniku](https://oleba.pl/cennik-uslug-remontowych-oleba/) możesz wybrać usługę i przejść do formularza wyceny. Samodzielnie sprawdzasz treść i decydujesz o wysyłce.
 
 W narzędziu `get_prices` zacznij od `{"limit":20,"offset":0}`. Jeśli `has_more` ma wartość `true`, podaj `next_offset` jako kolejny `offset` i zachowaj ten sam filtr. Po zmianie `source_revision` zacznij od początku. Pole `total` oznacza liczbę pasujących pozycji. Ceny robocizny dotyczą jednostek wskazanych w cenniku.
+
+Od wersji 0.10.2 możesz zapytać o remont według projektu klienta. Zapytaj `ask_oleba` „Czy współpracujecie z architektami?” lub wywołaj `get_realizations` z parametrami `{"query":"projekt AI","mode":"compact"}`. Przykłady obejmują [łazienkę w Piasecznie](https://oleba.pl/remont-lazienki-kompleksowa-przebudowa-w-piasecznie/) i [montaż fototapety w sypialni](https://oleba.pl/tapetowanie-warszawa-piaseczno/). Pole `match.feature_evidence` zawiera cytat z opisu pracy. Do sprawdzenia możliwości wykonania potrzebne są również wymiary pomieszczenia i informacje o instalacjach.
 
 ## Repository contents
 
