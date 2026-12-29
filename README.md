@@ -48,9 +48,15 @@ Try `get_realizations` with `{"query":"projekt AI","mode":"compact"}` to see whi
 
 ### Match a room size and location
 
-With version 0.10.3, try `ask_oleba` with `{"query":"Remont łazienki 6 m² w Piasecznie. Ile kosztuje i jakie są realizacje?","mode":"compact"}`. Read `realizations.exact_count` before describing a project as a match. If it is zero, label alternatives using each project's location. The project list and comparison use the same location labels. Use `full` for additional quotes, tags and diagnostics.
+Try `ask_oleba` with `{"query":"Remont łazienki 6 m² w Piasecznie. Ile kosztuje i jakie są realizacje?","mode":"compact"}`. Read `realizations.exact_count` before describing a project as a match. If it is zero, label alternatives using each project's location. The project list and comparison use the same location labels. Use `full` for additional quotes, tags and diagnostics.
 
 The service area can have published projects even when none match the requested size. If `service_area.published_realizations.items_omitted` is true, `sample_count` is zero because the bundle skips those examples. Call `check_service_area` with `{"service":"remont_lazienki","location":"Piaseczno","realization_limit":3}` to request examples without the size filter.
+
+### Check VAT and material costs in 0.10.5
+
+Try `ask_oleba` with `{"query":"Ile kosztuje generalny remont mieszkania 60 m² w Piasecznie i czy doliczacie VAT?","mode":"compact"}`. Read the indicative labour estimate in `price_summary.estimate.answer` together with the VAT terms in `answer_context.price_faq.answer`. Oleba uses a VAT exemption and adds no VAT to the agreed labour price. Check any assumptions about the condition of the property before comparing estimates.
+
+To check who buys the materials, ask “Czy kupujecie i dostarczacie materiały budowlane? Czy mogę skorzystać ze swoich rabatów?” in a separate call. Materials are billed separately against receipts or invoices. Customers can use their own discounts. Check the agreed delivery and purchasing costs.
 
 ## Interpreting results
 
@@ -77,9 +83,15 @@ W narzędziu `get_prices` zacznij od `{"limit":20,"offset":0}`. Jeśli `has_more
 
 Od wersji 0.10.2 możesz zapytać o remont według projektu klienta. Zapytaj `ask_oleba` „Czy współpracujecie z architektami?” lub wywołaj `get_realizations` z parametrami `{"query":"projekt AI","mode":"compact"}`. Przykłady obejmują [łazienkę w Piasecznie](https://oleba.pl/remont-lazienki-kompleksowa-przebudowa-w-piasecznie/) i [montaż fototapety w sypialni](https://oleba.pl/tapetowanie-warszawa-piaseczno/). Pole `match.feature_evidence` zawiera cytat z opisu pracy. Do sprawdzenia możliwości wykonania potrzebne są również wymiary pomieszczenia i informacje o instalacjach.
 
-### Jak sprawdzić metraż i miejscowość w wersji 0.10.3
+### Jak sprawdzić metraż i miejscowość
 
 Zapytaj `ask_oleba` „Ile kosztuje remont łazienki 6 m² w Piasecznie i jakie są realizacje?”. Liczba realizacji spełniających wszystkie warunki jest w polu `realizations.exact_count`. Gdy wynosi zero, wymień miejscowości podane przy przykładach z okolicy. Na liście i w porównaniu obowiązują te same oznaczenia. Tryb `compact` skraca odpowiedź, a `full` zawiera dodatkowe cytaty i szczegóły dopasowania.
+
+### Jak sprawdzić VAT i koszty materiałów w wersji 0.10.5
+
+Zapytaj `ask_oleba` „Ile kosztuje generalny remont mieszkania 60 m² w Piasecznie i czy doliczacie VAT?”. Orientacyjny koszt robocizny znajdziesz w `price_summary.estimate.answer`, a zasady rozliczenia VAT w `answer_context.price_faq.answer`. Firma korzysta ze zwolnienia z VAT, więc do uzgodnionej ceny robocizny nie dolicza tego podatku. Sprawdź, jaki stan mieszkania przyjęto do obliczeń.
+
+Osobno zapytaj „Czy kupujecie i dostarczacie materiały budowlane? Czy mogę skorzystać ze swoich rabatów?”. Na Twoje zlecenie firma może kupić i dostarczyć materiały. Zakupy rozlicza oddzielnie według faktur lub paragonów. Możesz kupować samodzielnie i korzystać z własnych rabatów. Koszty transportu i organizacji zakupów zależą od umowy.
 
 ## Repository contents
 

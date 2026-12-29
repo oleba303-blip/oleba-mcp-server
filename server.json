@@ -3,7 +3,7 @@
   "name": "pl.oleba/remonty",
   "title": "ABC Remonty Oleba MCP",
   "description": "ABC Remonty Oleba MCP: usługi, lokalizacje, realizacje i cennik. Publiczny, tylko do odczytu.",
-  "version": "0.10.3",
+  "version": "0.10.5",
   "websiteUrl": "https://oleba.pl/oleba-mcp/",
   "repository": {
     "url": "https://github.com/oleba303-blip/oleba-mcp-server",
